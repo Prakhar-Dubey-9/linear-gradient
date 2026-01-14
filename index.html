@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>linear-gradient</title>
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+html{
+    height: 100%;
+    width: 100%;
+}
+body{
+    height: 100%;
+    width: 100%;
+    background-image: linear-gradient( rgb(0, 242, 255) , rgb(255, 0, 149));
+    background-position: center;
+    position: absolute;
+    background-size: cover;
+}
+section{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+.button{
+    height: 2.5rem;
+    width: 7rem;
+    border-radius: 39px;
+    cursor: pointer;
+
+}
+.btn1{
+    background-color:rgb(255, 0, 255);
+    margin-right: 4vw;
+}
+.btn2{
+    background-color: rgb(208, 255, 1);
+}
+.copydiv{
+    height: 12vh;
+    width: 80vw;
+    border-left: 3px solid rgba(255, 255, 255, 0.734);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    padding-left: 16px;
+    margin-top: 3vh;
+    justify-content: center;
+    background-color: rgba(253, 251, 251, 0.1);
+    box-shadow: -10px 10px 10px 5px rgba(40, 37, 37, 0.29);
+    backdrop-filter:blur(100px) ;
+}
+h1{
+    font-size: 20px;
+    margin-top: 1rem;
+}
+    </style>
+</head>
+<body>  
+    <section>
+        <div>
+            <button class="button btn1">#1f32gx</button>
+            <button class="button btn2 ">
+            #23f4af</button>
+        </div>
+        <h1>copy your code</h1>
+        <div class="copydiv">background-image:linear-gradient(rgb(208, 255, 1),
+            rgb(255, 0, 255))</div>
+    </section>
+    <script>
+        let btn1 = document.querySelector(".btn1")
+        let btn2 = document.querySelector(".btn2")
+        let copyDiv = document.querySelector(".copydiv")
+        let rgb1 = "#fff"
+        let rgb2 = "#444"
+        const hexvalues = () => {
+            let myHexValue = "0123456789abcdef";
+            let colors = "#"
+            for(let i=0;i<6;i++){
+            colors = colors + myHexValue[Math.floor(Math.random()*16)];
+            }
+            return colors;
+        }
+        const handleButton1 = () => {
+            rgb1 = hexvalues()
+            console.log(rgb1);
+            btn1.innerHTML=`${rgb1}`
+            document.body.style=`background-image:linear-gradient(to right top ,${rgb1},#444)`;
+            copyDiv.innerHTML=`background-image:linear-gradient(to right top,${rgb1},${rgb2})`;
+        }
+        const handleButton2 = () => {
+            rgb2 = hexvalues();
+            console.log(rgb2);
+            document.body.style.backgroundImage=`linear-gradient(to right top,${rgb1},${rgb2})`;
+            copyDiv.innerHTML=`background-image:linear-gradient( to right top,${rgb1},${rgb2})`;
+            btn2.innerHTML=`${rgb2}`
+        }
+        btn1.addEventListener("click",handleButton1)
+        btn2.addEventListener("click",handleButton2)
+    </script>
+</body>
+</html>
